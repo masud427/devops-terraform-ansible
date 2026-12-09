@@ -1,0 +1,10 @@
+---
+- name: Configure Ubuntu Web Server
+  hosts: webservers
+  become: yes
+
+  vars_files:
+    - "../environments/{{ deployment_env }}.yml"
+
+  roles:
+    - nginx

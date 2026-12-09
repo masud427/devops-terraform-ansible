@@ -1,0 +1,5 @@
+---
+environment_name: development
+site_title: "DevOps Development Environment"
+welcome_message: "Welcome to Development!"
+website_name: "Development Website"

@@ -1,0 +1,5 @@
+---
+website_root: /var/www/html
+website_file: index.html
+website_source: "{{ playbook_dir }}/../../website/index.html"
+nginx_service: nginx

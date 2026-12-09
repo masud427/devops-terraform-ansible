@@ -1,0 +1,34 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+  tags:
+    - setup
+
+- name: Install required packages
+  apt:
+    name:
+      - curl
+      - nginx
+    state: present
+  tags:
+    - setup
+
+- name: Ensure Nginx is running
+  service:
+    name: "{{ nginx_service }}"
+    state: started
+    enabled: yes
+  tags:
+    - setup
+
+- name: Deploy website using Jinja2 template
+  template:
+    src: index.html.j2
+    dest: "{{ website_root }}/{{ website_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reload Nginx
+  tags:
+    - deploy

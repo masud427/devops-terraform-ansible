@@ -1,0 +1,5 @@
+---
+environment_name: production
+site_title: "DevOps Production Environment"
+welcome_message: "Welcome to Production!"
+website_name: "Production Website"
