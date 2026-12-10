@@ -78,6 +78,15 @@ jobs:
 
       - name: Verify S3 deployment
         run: |
-          aws s3api head-object \
+          FILE=$(aws s3api list-objects-v2 \
             --bucket ${{ vars.S3_BUCKET }} \
-            --key index.html    
+            --prefix index.html \
+            --query "Contents[?Key=='index.html'].Key" \
+            --output text)
+
+          if [ "$FILE" = "index.html" ]; then
+            echo "Deployment verified: index.html exists in S3"
+          else
+            echo "Deployment verification failed: index.html not found"
+            exit 1
+          fii   
