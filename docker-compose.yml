@@ -1,9 +1,11 @@
+
 services:
   nginx:
-    image: nginx:alpine
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: devops-nginx
     ports:
       - "8080:80"
-    volumes:
-      - ./website:/usr/share/nginx/html:ro
     restart: unless-stopped
+

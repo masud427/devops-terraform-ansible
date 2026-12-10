@@ -1,5 +1,6 @@
+
 ---
-- name: Configure Ubuntu Web Server
+- name: Configure Ubuntu Web Server and Docker Application
   hosts: webservers
   become: yes
 
@@ -8,3 +9,5 @@
 
   roles:
     - nginx
+    - docker
+

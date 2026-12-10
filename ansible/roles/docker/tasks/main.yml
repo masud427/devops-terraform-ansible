@@ -1,0 +1,23 @@
+
+---
+- name: Start Docker application
+  command: docker compose up -d
+  args:
+    chdir: "{{ playbook_dir }}/../.."
+  register: docker_start
+  changed_when: >
+    'Created' in docker_start.stdout or
+    'Recreated' in docker_start.stdout or
+    'Started' in docker_start.stdout
+
+- name: Check Docker containers
+  command: docker compose ps
+  args:
+    chdir: "{{ playbook_dir }}/../.."
+  register: docker_status
+  changed_when: false
+
+- name: Display Docker container status
+  debug:
+    var: docker_status.stdout_lines
+
