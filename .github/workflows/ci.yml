@@ -75,3 +75,9 @@ jobs:
         run: |
           aws s3 sync website/ s3://${{ vars.S3_BUCKET }}/ --delete
 
+
+      - name: Verify S3 deployment
+        run: |
+          aws s3api head-object \
+            --bucket ${{ vars.S3_BUCKET }} \
+            --key index.html    
