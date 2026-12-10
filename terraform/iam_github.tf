@@ -8,7 +8,7 @@ resource "aws_iam_openid_connect_provider" "github" {
   ]
 }
 
-# Allow only our GitHub main branch to assume this role
+# Allow the specified GitHub repository and main branch to assume this role
 resource "aws_iam_role" "github_actions" {
   name = "github-actions-s3-deploy"
 
@@ -28,7 +28,7 @@ resource "aws_iam_role" "github_actions" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:masud427/devops-terraform-ansible:ref:refs/heads/main"
+            "token.actions.githubusercontent.com:sub" = "repo:masud427@55935920/devops-terraform-ansible@1488679690:ref:refs/heads/main"
           }
         }
       }
@@ -47,17 +47,21 @@ resource "aws_iam_policy" "github_s3_deploy" {
     Statement = [
       {
         Effect = "Allow"
+
         Action = [
           "s3:ListBucket"
         ]
+
         Resource = aws_s3_bucket.website.arn
       },
       {
         Effect = "Allow"
+
         Action = [
           "s3:PutObject",
           "s3:DeleteObject"
         ]
+
         Resource = "${aws_s3_bucket.website.arn}/*"
       }
     ]
