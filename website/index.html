@@ -2,21 +2,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My DevOps Project</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevOps portfolio showcasing AWS, Terraform, Ansible, Docker and GitHub Actions.">
+  <title>DevOps Portfolio | Cloud & Automation</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid #334155;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav h2 {
+      color: #38bdf8;
+    }
+
+    nav a, .button {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+
+    .hero {
+      padding: 90px 0 70px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      color: #38bdf8;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin: 25px 10px 0 0;
+      padding: 11px 20px;
+      background: #0284c7;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 55px 0;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .card p, .about p {
+      color: #94a3b8;
+    }
+
+    .project {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 28px;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid #334155;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0 12px 0 0;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <p>Automated deployment with GitHub Actions and AWS S3.</p>
-    <h2>Docker + Nginx</h2>
 
-    <p>This website is deployed using Docker
-       and Nginx on Ubuntu Linux.</p>
+  <header>
+    <div class="container">
+      <nav>
+        <h2>DevOps Portfolio</h2>
+        <div>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#project">Project</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-    <p>Infrastructure automation:
-       Terraform and Ansible.</p>
+  <main>
+    <section class="hero container">
+      <h1>
+        Building and Automating<br>
+        <span class="highlight">Cloud Infrastructure</span>
+      </h1>
 
-    <p>Project status: Successfully deployed locally.</p>
+      <p>
+        Welcome to my DevOps portfolio. I build automated deployment
+        workflows and cloud infrastructure using AWS, Terraform,
+        Ansible, Docker and GitHub Actions.
+      </p>
+
+      <a class="button"
+         href="https://github.com/masud427/devops-terraform-ansible"
+         target="_blank" rel="noopener noreferrer">
+        View GitHub Project
+      </a>
+
+      <a class="button" href="#project">Explore Project</a>
+    </section>
+
+    <section id="about" class="container about">
+      <h2>About This Project</h2>
+      <p>
+        This project demonstrates infrastructure automation and
+        continuous integration and continuous deployment (CI/CD).
+        Terraform provisions AWS resources, Ansible automates
+        configuration, and GitHub Actions deploys website files
+        to a private S3 bucket delivered through CloudFront.
+      </p>
+    </section>
+
+    <section id="skills" class="container">
+      <h2>Technology Stack</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>AWS Cloud</h3>
+          <p>S3, CloudFront, IAM and secure cloud deployment.</p>
+        </div>
+
+        <div class="card">
+          <h3>Infrastructure as Code</h3>
+          <p>Terraform for repeatable and automated infrastructure.</p>
+        </div>
+
+        <div class="card">
+          <h3>Configuration Management</h3>
+          <p>Ansible for server and application configuration.</p>
+        </div>
+
+        <div class="card">
+          <h3>Containers</h3>
+          <p>Docker, Docker Compose and Nginx.</p>
+        </div>
+
+        <div class="card">
+          <h3>CI/CD</h3>
+          <p>GitHub Actions for automated validation and deployment.</p>
+        </div>
+
+        <div class="card">
+          <h3>Cloud Security</h3>
+          <p>IAM least privilege and GitHub OIDC authentication.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="project" class="container">
+      <h2>Featured Project</h2>
+
+      <div class="project">
+        <h3>Automated DevOps Portfolio Deployment</h3>
+        <p>
+          An end-to-end project combining Terraform, Ansible,
+          Docker, AWS S3, CloudFront and GitHub Actions.
+        </p>
+
+        <p>
+          <br>
+          <strong>Deployment:</strong> GitHub Actions → S3 → CloudFront
+        </p>
+
+        <a class="button"
+           href="https://github.com/masud427/devops-terraform-ansible"
+           target="_blank" rel="noopener noreferrer">
+          View Source Code
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>DevOps Portfolio | Built with HTML, Docker, AWS and Terraform</p>
+    </div>
+  </footer>
+
 </body>
 </html>
 
